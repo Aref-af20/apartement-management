@@ -24,16 +24,16 @@ from rest_framework import permissions
 
 
 schema_view = get_schema_view(
-   openapi.Info(
-      title="Snippets API",
-      default_version='v1',
-      description="Test description",
-      terms_of_service="https://www.google.com/policies/terms/",
-      contact=openapi.Contact(email="contact@snippets.local"),
-      license=openapi.License(name="BSD License"),
-   ),
-   public=True,
-   permission_classes=(permissions.AllowAny,),
+    openapi.Info(
+        title="Apartment Management API",
+        default_version="v1",
+        description="REST API for Apartment Management System",
+        contact=openapi.Contact(
+            email="arefafkhami20@gmail.com"
+        ),
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
 )
 
 
@@ -42,7 +42,8 @@ schema_view = get_schema_view(
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("api-auth/", include("rest_framework.urls", namespace='rest_framework')),
-    path("api/v1/accounts/",include("accounts.api.v1.urls")),
+    path("accounts/api/v1/",include("accounts.api.v1.urls")),
+    path("buildings/api/v1/",include("buildings.api.v1.urls")),
     # api doc app
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
