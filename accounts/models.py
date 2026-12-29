@@ -11,7 +11,7 @@ class User(AbstractUser):
         OWNER = "OWNER", "Owner"
     is_active = models.BooleanField(default=True)
     date_joined = models.DateTimeField(auto_now_add=True)
-    last_login = models.DateField(auto_now=True)
+    last_login = models.DateTimeField(auto_now=True)
     is_superuser = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
     email = models.EmailField(unique=True)

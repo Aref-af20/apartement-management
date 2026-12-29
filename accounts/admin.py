@@ -15,8 +15,9 @@ class CustomUserAdmin(UserAdmin):
         "role",
         "is_active",
         "is_staff",
+        "last_login",
     )
-
+    readonly_fields=('date_joined', "last_login")
     list_filter = ("role", "is_active", "is_staff")
     search_fields = ("username", "email", "phone_number")
 

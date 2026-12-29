@@ -33,7 +33,8 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='user',
             name='last_login',
-            field=models.DateField(auto_now=True, default=0.0003484118227745195),
-            preserve_default=False,
+            field=models.DateTimeField(
+            blank=True,
+            null=True),
         ),
     ]
